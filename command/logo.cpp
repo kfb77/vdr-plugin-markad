@@ -909,6 +909,11 @@ bool cExtractLogo::CheckLogoSize(sLogoSize *logoSizeFinal, const int logoCorner)
             logo.widthMax  = INT_MAX;  // news ticker
         }
 
+        // Disney_Channel_HD       16:9 1440W 1080H:->  266W TOP_LEFT (exceeds default max width 250)
+        if (CompareChannelName(channelName, "Disney_Channel_HD", IGNORE_NOTHING)) {
+            logo.widthMax  = 276;
+        }
+
         // default values
         if (logo.widthMin  == 0) logo.widthMin  =  124; // BILD_HD                 16:9 1440W 1080H:->  124W 168H TOP_LEFT (normal logo)
         if (logo.widthMax  == 0) logo.widthMax  =  250; // DMAX_HD                 16:9 1440W 1080H:->  250W 140H TOP_LEFT
