@@ -938,6 +938,16 @@ bool cExtractLogo::CheckLogoSize(sLogoSize *logoSizeFinal, const int logoCorner)
             logo.heightMax = 190;
         }
 
+//   3 AnixeHD_Serie           16:9 1920W 1080H:->  402W 178H TOP_LEFT
+//   1 AnixeHD_Serie           16:9 1920W 1080H:->  440W 180H TOP_LEFT
+
+        if (CompareChannelName(channelName, "AnixeHD_Serie", IGNORE_NOTHING)) {
+            logo.widthMin  = 392;
+            logo.widthMax  = 450;
+            logo.heightMin = 168;
+            logo.heightMax = 190;
+        }
+
         // arte_HD                 16:9 1920W 1080H:->  130W 200H TOP_LEFT
         if (CompareChannelName(channelName, "arte_HD", IGNORE_NOTHING)) {
             logo.widthMin  = 120;
