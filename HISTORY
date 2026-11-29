@@ -1,6 +1,13 @@
 VDR Plugin 'markad' Revision History
 ----------------------------------
 
+2026-11-30: Version 4.3.3
+- optimize logo size check
+  thx to fnu@www.vdr-portal.de
+- fix svdrpsend plugin markad mark/status command
+  thx to Herb01@www.vdr-portal.de for reporting
+- some minor bug fixes and optimizations, see git
+
 2026-10-08: Version 4.3.2
 - fix VPS events of repeating timers with UseSubtitle
   thx to MichaDit@github.com for contribution
