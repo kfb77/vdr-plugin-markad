@@ -40,12 +40,16 @@ cEpgEventLog::~cEpgEventLog() {
 
 // Same naming rules as VDR cRecording, without mutating the timer.
 inline std::string MarkadRecordingName(const std::string &file, bool single,
-        bool useSubtitle, const char *title, const char *subtitle, const char *channel) {
+                                       bool useSubtitle, const char *title, const char *subtitle, const char *channel) {
     std::string name=file;
     bool macros=name.find("TITLE")!=std::string::npos || name.find("EPISODE")!=std::string::npos;
     auto replace=[&](const std::string &key,const char *value) {
-        size_t p=0; std::string text=value ? value : "";
-        while ((p=name.find(key,p))!=std::string::npos) {name.replace(p,key.size(),text);p+=text.size();}
+        size_t p=0;
+        std::string text=value ? value : "";
+        while ((p=name.find(key,p))!=std::string::npos) {
+            name.replace(p,key.size(),text);
+            p+=text.size();
+        }
     };
     if (macros) {
         replace("TITLE",title && *title ? title : channel);
@@ -863,11 +867,15 @@ void cStatusMarkAd::GetEventID(const cDevice *Device, const char *Name, const ch
                 if (!const_cast<cDevice *>(Device)->IsTunedToTransponder(Timer->Channel())) continue;
                 const cEvent *candidateEvent=Timer->Event();
                 std::string expanded=MarkadRecordingName(Timer->File(),Timer->IsSingleEvent(),Setup.UseSubtitle,
-                    candidateEvent ? candidateEvent->Title() : nullptr,
-                    candidateEvent ? candidateEvent->ShortText() : nullptr,Timer->Channel()->Name());
+                                     candidateEvent ? candidateEvent->Title() : nullptr,
+                                     candidateEvent ? candidateEvent->ShortText() : nullptr,Timer->Channel()->Name());
                 if (expanded==Name || strcmp(Name,Timer->File())==0) {
                     int distance=abs(Timer->StartTime()-time(nullptr));
-                    if (distance<timeDiff) {timer=Timer;timeDiff=distance;ambiguous=false;}
+                    if (distance<timeDiff) {
+                        timer=Timer;
+                        timeDiff=distance;
+                        ambiguous=false;
+                    }
                     else if (distance==timeDiff) ambiguous=true;
                 }
             }

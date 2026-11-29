@@ -339,16 +339,20 @@ bool cPluginMarkAd::ReadTitle(const char *Directory) {
     while (getline(&line, &length, f) != -1) {
         ALLOC(strlen(line) + 1, "line");
         if (line[0] == 'T') {
-            int result = sscanf(line, "%*c %79c", title);
-            if ((result == 0) || (result == EOF)) {
-                title[0] = 0;
+            DebugLog("cPluginMarkAd::ReadTitle(): line=%s", line);
+            // Skip 'T' and leading whitespace
+            const char *src = line + 1;
+            while (*src == ' ' || *src == '\t') {
+                src++;
             }
-            else {
-                char *lf = strchr(title, 10);
-                if (lf) *lf = 0;
-                char *cr = strchr(title, 13);
-                if (cr) *cr = 0;
-            }
+            // Copy up to 79 characters and ensure null-termination
+            strncpy(title, src, sizeof(title) - 1);
+            title[sizeof(title) - 1] = '\0';
+            // Strip trailing CR/LF
+            char *lf = strchr(title, '\n');
+            if (lf) *lf = '\0';
+            char *cr = strchr(title, '\r');
+            if (cr) *cr = '\0';
         }
     }
     if (line) {
@@ -357,6 +361,7 @@ bool cPluginMarkAd::ReadTitle(const char *Directory) {
     }
 
     fclose(f);
+    DebugLog("cPluginMarkAd::ReadTitle(): title=%s", title);
     return (title[0] != 0);
 }
 
@@ -369,6 +374,7 @@ cString cPluginMarkAd::SVDRPCommand(const char *Command, const char *Option, int
         if (Option && *Option != '\0') {
             const char *Title = nullptr;
             if (ReadTitle(Option)) Title = reinterpret_cast<char *>(&title);
+            DebugLog("cPluginMarkAd::SVDRPCommand(): Title=%s", Title);
             sRecording recording;
             if (statusMonitor->Start(Title, Option, &recording)) {
                 return cString::sprintf("Started markad for %s", Option);
