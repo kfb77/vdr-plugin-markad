@@ -1519,14 +1519,14 @@ void cDetectLogoStopStart::ClosingCredit(int startPos, int endPos, sMarkPos *end
 #endif
 
         int similarCorners     = 0;
-        int moreSimilarCorners = 0;
-        int equalCorners       = 0;
+        // int moreSimilarCorners = 0;
+        // int equalCorners       = 0;
         int noPixelCount       = 0;
         int darkCorner         = 0;
         for (int corner = 0; corner < CORNERS; corner++) {
             if (((*cornerResultIt).rate[corner] >= 205) || ((*cornerResultIt).rate[corner] == -1)) similarCorners++;      // changed from 230 to 205
-            if (((*cornerResultIt).rate[corner] >= 260) || ((*cornerResultIt).rate[corner] == -1)) moreSimilarCorners++;  // changed from 715 to 260
-            if (((*cornerResultIt).rate[corner] >= 545) || ((*cornerResultIt).rate[corner] == -1)) equalCorners++;        // changed from 605 to 545
+            // if (((*cornerResultIt).rate[corner] >= 260) || ((*cornerResultIt).rate[corner] == -1)) moreSimilarCorners++;  // changed from 715 to 260
+            // if (((*cornerResultIt).rate[corner] >= 545) || ((*cornerResultIt).rate[corner] == -1)) equalCorners++;        // changed from 605 to 545
             if ( (*cornerResultIt).rate[corner] ==  -1) noPixelCount++;
             if (((*cornerResultIt).rate[corner] <=   0) && (corner != logoCorner)) darkCorner++;   // if we have no match, this can be a too dark corner
         }
@@ -1710,7 +1710,7 @@ void cDetectLogoStopStart::AdInFrameWithLogo(int startPos, int endPos, sMarkPos 
         int similarCornersHigh       = 0;
         bool isStillImage            = true;
         int noPixelCountWoLogoCorner = 0;
-        int noPixelCountAllCorner    = 0;
+        // int noPixelCountAllCorner    = 0;
         int darkCorner               = 0;
         countFrames++;
 
@@ -1733,7 +1733,7 @@ void cDetectLogoStopStart::AdInFrameWithLogo(int startPos, int endPos, sMarkPos 
                 isCornerLogo[corner]++; // check if we have more than one logo, in this case there can not be a ad in frame
             }
 
-            if ((*cornerResultIt).rate[corner] == 0) noPixelCountAllCorner++;
+            // if ((*cornerResultIt).rate[corner] == 0) noPixelCountAllCorner++;
         }
 
         // check if it is a drank frame
@@ -1988,17 +1988,17 @@ void cDetectLogoStopStart::IntroductionLogo(int startPos, int endPos, sMarkPos *
         int sumPixel        = 0;
         int sumFramePortion = 0;
         int countNoMatch    = 0;
-        int darkCorner      = 0;
+        // int darkCorner      = 0;
         int countNoPixel    = 0;
-        int countLow        = 0;
+        // int countLow        = 0;
         int countStillImage = 0;
         for (int corner = 0; corner < CORNERS; corner++) {
             if ((*cornerResultIt).rate[corner]  <=  0) {
                 countNoMatch++;
-                if (corner != logoCorner) darkCorner++;   // if we have no match, this can be a too dark corner
+                // if (corner != logoCorner) darkCorner++;   // if we have no match, this can be a too dark corner
             }
             if ((*cornerResultIt).rate[corner]  <   0) countNoPixel++;
-            if ((*cornerResultIt).rate[corner]  <= 65) countLow++;
+            // if ((*cornerResultIt).rate[corner]  <= 65) countLow++;
             if (((*cornerResultIt).rate[corner] <=  0) || ((*cornerResultIt).rate[corner] > 507)) countStillImage++; // changed from 142 to 507
             sumPixel        += (*cornerResultIt).rate[corner];
             sumFramePortion += (*cornerResultIt).framePortion[corner];
