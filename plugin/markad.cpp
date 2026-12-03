@@ -84,8 +84,6 @@ const char *cPluginMarkAd::CommandLineHelp(void) {
            "                                 (default: /var/lib/markad)\n"
            "            --loglevel=<level>   sets log level of started markad process (standalone, not the plugin) to the specified value\n"
            "                                 <level>: 1=error 2=info 3=debug 4=trace\n"
-           "            --astopoffs=<value>  assumed stop offset (to start + length of broadcast) in seconds, range from 0 to 240\n"
-           "                                 (default is 0)\n"
            "            --cut                cut video based on marks and store it in the recording directory)\n"
            "            --ac3reencode        re-encode AC3 stream to fix low audio level of cutted video on same devices\n"
            "                                 requires --cut\n"
@@ -104,7 +102,7 @@ bool cPluginMarkAd::ProcessArgs(int argc, char *argv[]) {
         { "bindir",       required_argument, nullptr, 'b'},
         { "logocachedir", required_argument, nullptr, 'l'},
         { "loglevel",     required_argument, nullptr, '1'},
-        { "astopoffs",    required_argument, nullptr, '2'},
+        { "astopoffs",    required_argument, nullptr, '2'},   // deprecated, will be removed
         { "cut",          no_argument,       nullptr, '3'},
         { "ac3reencode",  no_argument,       nullptr, '4'},
         { "autologo",     required_argument, nullptr, '5'},
@@ -147,6 +145,7 @@ bool cPluginMarkAd::ProcessArgs(int argc, char *argv[]) {
             break;
         case '2':
             astopoffs = atoi(optarg);
+            fprintf(stderr,"markad: parameter --astopoffs is no longer valid, remove it from your configuration\n");
             break;
         case '3':
             MarkadCut = true;
