@@ -956,8 +956,16 @@ bool cExtractLogo::CheckLogoSize(sLogoSize *logoSizeFinal, const int logoCorner)
             logo.heightMax = 210;
         }
 
+//   1 ATV_HD                  16:9 1920W 1080H:->  320W 124H TOP_RIGHT
+        if (CompareChannelName(channelName, "a_tv", IGNORE_NOTHING)) {
+            logo.widthMin  = 310;
+            logo.widthMax  = 330;
+            logo.heightMin = 114;
+            logo.heightMax = 134;
+        }
+
 //   1 a_tv_HD                 16:9 1920W 1080H:->  300W 172H BOTTOM_LEFT
-        if (CompareChannelName(channelName, "a_tv", IGNORE_HD)) {
+        if (CompareChannelName(channelName, "a_tv", IGNORE_NOTHING)) {
             logo.widthMin  = 290;
             logo.widthMax  = 310;
             logo.heightMin = 162;
