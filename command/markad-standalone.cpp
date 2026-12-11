@@ -7324,7 +7324,7 @@ cMarkAdStandalone::~cMarkAdStandalone() {
         if (vpsLength > 0) {
             dsyslog("recording length from VPS events:                      %6ds -> %d:%02d:%02dh", vpsLength, vpsLength / 3600, (vpsLength % 3600) / 60,  vpsLength % 60);
             int adQuote = 100 * (vpsLength - lengthSec) / vpsLength;
-            if (adQuote > 41) esyslog("advertisement quote: %d%% very high, marks can be wrong", adQuote);  // changed from 40 to 41
+            if (adQuote > 47) esyslog("advertisement quote: %d%% very high, marks can be wrong", adQuote);  // changed from 41 to 47
             else dsyslog("advertisement quote: %d%%", adQuote);
         }
         // log match of VPS events
