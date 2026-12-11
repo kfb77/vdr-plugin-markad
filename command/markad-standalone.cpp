@@ -6176,7 +6176,7 @@ void cMarkAdStandalone::SceneChangeOptimization() {
                     maxAfter = 799;
                     break;
                 case MT_VBORDERSTOP:
-                    if (diffBefore > 20) maxAfter = 20720;
+                    if (diffBefore > 40) maxAfter = 20720;
                     break;
                 case MT_CHANNELSTOP:
                     // rule 1:
@@ -6243,6 +6243,9 @@ void cMarkAdStandalone::SceneChangeOptimization() {
                     break;
                 case MT_LOGOSTOP:
                     if (!(criteria->LogoFadeInOut() & FADE_OUT)) maxBefore = 3000;
+                    break;
+                case MT_VBORDERSTOP:
+                    maxBefore = 40;
                     break;
                 case MT_HBORDERSTOP:
                     if (mark->position == marks.GetLast()->position) maxBefore = 440;
