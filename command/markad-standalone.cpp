@@ -5811,6 +5811,7 @@ void cMarkAdStandalone::SilenceOptimization() {
                     }
                 }
             }
+            // try silence before start position
             if (soundStartBefore && (soundStartBefore->position != mark->position)) { // do not move to same frame
                 int maxBefore = 0;
                 switch (mark->type) {
@@ -5835,6 +5836,7 @@ void cMarkAdStandalone::SilenceOptimization() {
                     switch (mark->newType) {
                     case MT_VPSSTART:
                         if (criteria->GoodVPS()) maxBefore =  23319;
+                        else if (blackBefore)    maxBefore = 218320;
                         else                     maxBefore = 136559;
                         break;
                     case MT_INTRODUCTIONSTART:
