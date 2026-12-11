@@ -3298,7 +3298,7 @@ void cMarkAdStandalone::CheckStart() {
     }
 
     // still no start mark found, try vborder stop marks from previous broadcast
-    if (!begin) { // try hborder stop mark as start mark
+    if (!begin && (criteria->GetMarkTypeState(MT_VBORDERCHANGE) != CRITERIA_USED)) { // try vborder stop mark as start mark, but not if we use it as critetia (double episode)
         cMark *vborderStop = marks.GetNext(0, MT_VBORDERSTOP);
         if (vborderStop) {
             // prevent to select first stop mark in double episode
