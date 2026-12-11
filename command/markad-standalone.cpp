@@ -5233,20 +5233,12 @@ void cMarkAdStandalone::BlackScreenOptimization() {
                         maxBefore = 4960;
                         break;
                     case MT_VPSSTART:
-                        // rule 1: for channel with good VPS events use nearer and longer black screen
-                        if (criteria->GoodVPS() && (diffAfter < diffBefore) && (lengthAfter > lengthBefore)) diffBefore = INT_MAX;
-
-                        // rule 2: blackscreen with silence before VPS start (preview) and black screen with silence after VPS start (broadcast start)
-                        else if (silenceBefore && silenceAfter && (diffBefore >= 26660) && (diffAfter <= 44100)) diffBefore = INT_MAX;
-
-                        // rule 3: not so far blackscreen after is start of broadcast, far before is from closing credits, no silence around
-                        else if (!silenceBefore && !silenceAfter && (diffBefore >= 49920) && (diffAfter <= 20960)) diffBefore = INT_MAX;
-
-                        if (criteria->GoodVPS())      maxBefore =  7419;
-                        else if (silenceBefore)       maxBefore = 81800;
-                        else if (lengthBefore >= 600) maxBefore = 88400;
-                        else if (lengthBefore >= 240) maxBefore = 50480;
-                        else                          maxBefore =     0;  // do not accept short black screen, too much false positiv
+                        if (criteria->GoodVPS())                            maxBefore =   7419;
+                        else if ((silenceBefore) && (lengthBefore >= 1480)) maxBefore = 117760;
+                        else if (silenceBefore)                             maxBefore =  81800;
+                        else if (lengthBefore >= 600)                       maxBefore =  88400;
+                        else if (lengthBefore >= 240)                       maxBefore =  50480;
+                        else                                                maxBefore =      0;  // do not accept short black screen, too much false positiv
                         break;
                     default:
                         maxBefore = -1;
@@ -5301,7 +5293,7 @@ void cMarkAdStandalone::BlackScreenOptimization() {
                         if (lengthAfter >= 28620)       maxAfter =      0;  // long blackscreen from very long before to after VPS start is closing credits from broadcast before
                         else if (criteria->GoodVPS())   maxAfter =   7020;
                         else if (silenceAfter)          maxAfter = 149880;
-                        else if (lengthAfter >= 3160)   maxAfter = 139240;  // black screen from separator or opening credits
+                        else if (lengthAfter >= 2440)   maxAfter =  29840;  // long black screen from separator or opening credits
                         else if (lengthAfter >    40)   maxAfter =  20960;
                         else                            maxAfter =      0;  // very short blackscreen are in broadcast
                         break;
@@ -5407,13 +5399,11 @@ void cMarkAdStandalone::BlackScreenOptimization() {
                 case MT_MOVEDSTOP:
                     switch (mark->newType) {
                     case MT_VPSSTOP:
-                        // rule 1: near black screen before is end mark, far after is from preview or in next broadcast
-                        if ((diffBefore <= 6360) && (diffAfter >= 8500)) diffAfter = INT_MAX;
-
-                        if (criteria->GoodVPS())    maxAfter = 12779;
-                        else if (silenceAfter)      maxAfter = 82920;
-                        else if (lengthAfter >= 80) maxAfter = 54600;
-                        else                        maxAfter = 11560;
+                        if (criteria->GoodVPS())                          maxAfter = 12779;
+                        else if ((silenceAfter) && (lengthAfter >= 1400)) maxAfter = 69560;
+                        else if (silenceAfter)                            maxAfter = 43799;
+                        else if (lengthAfter >= 80)                       maxAfter = 54600;
+                        else                                              maxAfter = 11560;
                         break;
                     case MT_CLOSINGCREDITSSTOP:
                         if (lengthAfter < 6240) maxAfter = 11040;  // long blackscreen after closing credits are opening credits from next broadcast
@@ -5469,7 +5459,9 @@ void cMarkAdStandalone::BlackScreenOptimization() {
                 case MT_MOVEDSTOP:
                     switch (mark->newType) {
                     case MT_VPSSTOP:
-                        maxBefore = 6360;
+                        if (lengthBefore >= 2000)      maxBefore = 119920;
+                        else if (lengthBefore >=  640) maxBefore =  17440;
+                        else                           maxBefore =   6360;
                         break;
                     case MT_CLOSINGCREDITSSTOP:
                         maxBefore = 9519;
