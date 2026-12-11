@@ -399,6 +399,14 @@ bool cExtractLogo::CheckLogoSize(sLogoSize *logoSizeFinal, const int logoCorner)
             logo.heightMax = 108;
             logo.corner    = TOP_LEFT;                                           // "neue Folge" size matches as valid logo
         }
+//   1 DISNEY_TV               16:9  720W  576H:->  120W  66H TOP_LEFT    // ERGO ad logo
+//   7 DISNEY_TV               16:9  720W  576H:->  122W  64H TOP_LEFT
+        if (CompareChannelName(channelName, "DISNEY_TV", IGNORE_NOTHING)) {
+            logo.widthMin  = 121;
+            logo.widthMax  = 132;
+            logo.heightMin =  54;
+            logo.heightMax =  65;
+        }
 
         // DMAX                    16:9  720W  576H:->  126W  74H TOP_LEFT
         // DMAX                    16:9  720W  576H:->  126W  76H TOP_LEFT
@@ -717,13 +725,12 @@ bool cExtractLogo::CheckLogoSize(sLogoSize *logoSizeFinal, const int logoCorner)
             logo.widthMax  = 206;
         }
 
-//   1 arte_HD                 16:9 1280W  720H:->  180W 134H TOP_LEFT    arte Thema logo
-//   1 arte_HD                 16:9 1280W  720H:->   88W 134H TOP_LEFT
+//   1 arte_HD                 16:9 1280W  720H:->  162W  62H TOP_RIGHT   new logo
         if (CompareChannelName(channelName, "arte_HD", IGNORE_NOTHING)) {
-            logo.widthMin  =  78;
-            logo.widthMax  = 190;
-            logo.heightMin = 124;
-            logo.heightMax = 144;
+            logo.widthMin  = 152;
+            logo.widthMax  = 172;
+            logo.heightMin =  52;
+            logo.heightMax =  72;
         }
 
         // BR_Fernsehen_Süd_HD     16:9 1280W  720H:->  134W  84H TOP_LEFT
