@@ -2242,6 +2242,15 @@ cMark *cMarkAdStandalone::Check_LOGOSTART() {
         esyslog("cMarkAdStandalone::Check_LOGOSTART(): index not valid");
         return nullptr;
     }
+    // if we use border for detection and we have no logo in border, delete all logo marks, they are invalid
+    if (!criteria->LogoInBorder()) {
+        if ((criteria->GetMarkTypeState(MT_HBORDERCHANGE) == CRITERIA_USED) || (criteria->GetMarkTypeState(MT_VBORDERCHANGE) == CRITERIA_USED)) {
+            dsyslog("cMarkAdStandalone::Check_LOGOSTART(): logo not in border and border is used, delete all invalid logo marks");
+            marks.DelType(MT_LOGOCHANGE, 0xF0);
+            return nullptr;
+        }
+    }
+
     dsyslog("cMarkAdStandalone::Check_LOGOSTART(): search for logo start mark");
     cMark *begin = nullptr;
     if (!evaluateLogoStopStartPair) {
