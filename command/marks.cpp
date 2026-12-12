@@ -106,6 +106,17 @@ void cMarks::Debug() {           // write all marks to log file
     // strong marks
     cMark *mark = first;
     while (mark) {
+        // check mark tree
+        if (mark->position < last->position) { // there must be an Next()
+            if (!mark->Next()) {
+                esyslog("cMarks::Debug(): mark (%d) Next() missing", mark->position);
+            }
+        }
+        if (mark->position > first->position) { // there must be an Prev()
+            if (!mark->Prev()) {
+                esyslog("cMarks::Debug(): mark (%d) Prev() missing", mark->position);
+            }
+        }
         const char *indexToHMSF = GetTime(mark);
         if (indexToHMSF) {
             char *markType = TypeToText(mark->type);
