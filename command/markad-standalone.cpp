@@ -1782,26 +1782,32 @@ void cMarkAdStandalone::CheckStop() {
             if (hBorderStart) {  // can be deleted above
                 dsyslog("cMarkAdStandalone::CheckStop(): found hborder start mark (%d) from next broadcast at end of recording", hBorderStart->position);
                 cMark *prevMark = marks.GetPrev(hBorderStart->position, MT_ALL);
-                if ((prevMark->type & 0x0F) == MT_START) {
-                    dsyslog("cMarkAdStandalone::CheckStop(): start mark (%d) before found, use hborder start mark (%d) from next broadcast as end mark", prevMark->position, hBorderStart->position);
-                    if (criteria->GetMarkTypeState(MT_LOGOCHANGE) == CRITERIA_USED) {  // if we use logo marks, there must be a valid logo stop mark before hborder start
-                        cMark *lStop = marks.GetPrev(hBorderStart->position, MT_LOGOSTOP);  // try to find a early logo stop, maybe too long broadcast from info fileA
-                        if (lStop) {
-                            int diffAssumed = (stopA - lStop->position) / decoder->GetVideoFrameRate();
-                            dsyslog("cMarkAdStandalone::CheckStop(): logo stop (%d) %ds before hborder start (%d)", lStop->position, diffAssumed, hBorderStart->position);
-                            if (diffAssumed <= 251) end = lStop;
+                if (prevMark) {
+                    if ((prevMark->type & 0x0F) == MT_START) {
+                        dsyslog("cMarkAdStandalone::CheckStop(): start mark (%d) before found, use hborder start mark (%d) from next broadcast as end mark", prevMark->position, hBorderStart->position);
+                        if (criteria->GetMarkTypeState(MT_LOGOCHANGE) == CRITERIA_USED) {  // if we use logo marks, there must be a valid logo stop mark before hborder start
+                            cMark *lStop = marks.GetPrev(hBorderStart->position, MT_LOGOSTOP);  // try to find a early logo stop, maybe too long broadcast from info fileA
+                            if (lStop) {
+                                int diffAssumed = (stopA - lStop->position) / decoder->GetVideoFrameRate();
+                                dsyslog("cMarkAdStandalone::CheckStop(): logo stop (%d) %ds before hborder start (%d)", lStop->position, diffAssumed, hBorderStart->position);
+                                if (diffAssumed <= 251) end = lStop;
+                            }
+                        }
+                        if (!end) {
+                            marks.DelTill(hBorderStart->position + 1, false);              // delete all marks after end mark to prevent sequence error in type change
+                            end = marks.ChangeType(hBorderStart, MT_STOP); // use hborder start of next recording as end mark
+                            if (end) end = marks.Move(end, end->position, end->pts, MT_TYPECHANGESTOP);  // one frame before hborder start is end mark
                         }
                     }
-                    if (!end) {
-                        marks.DelTill(hBorderStart->position + 1, false);              // delete all marks after end mark to prevent sequence error in type change
-                        end = marks.ChangeType(hBorderStart, MT_STOP); // use hborder start of next recording as end mark
-                        if (end) end = marks.Move(end, end->position, end->pts, MT_TYPECHANGESTOP);  // one frame before hborder start is end mark
+                    else {
+                        dsyslog("cMarkAdStandalone::CheckStop(): use stop mark (%d) before hborder start mark (%d) ", prevMark->position, hBorderStart->position);
+                        end = prevMark;
                     }
                 }
                 else {
-                    dsyslog("cMarkAdStandalone::CheckStop(): use stop mark (%d) before hborder start mark (%d) ", prevMark->position, hBorderStart->position);
-                    end = prevMark;
+                    dsyslog("cMarkAdStandalone::CheckStop(): no previous mark exists");
                 }
+
             }
         }
     }
