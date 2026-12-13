@@ -7503,9 +7503,12 @@ int usage(int svdrpport) {
            "\ncmd: one of\n"
            "-                            dummy-parameter if called directly\n"
            "nice                         runs markad directly and with nice(19)\n"
-           "after                        markad started by vdr after the recording is complete\n"
-           "before                       markad started by vdr before the recording is complete, only valid together with --online\n"
-           "edited                       markad started by vdr in edit function and exits immediately\n"
+           "after                        markad started by VDR Plugin after the recording is complete\n"
+           "                             only used by markad plugin internal call, do not use it for command line start\n"
+           "before                       markad started by VDR Plugin before the recording is complete, only valid together with --online\n"
+           "                             only used by markad plugin internal call, do not use it for command line start\n"
+           "edited                       markad started by VDR Plugin from edit function and exits immediately\n"
+           "                             only used by markad plugin internal call, do not use it for command line start\n"
            "\n<record>                     is the name of the directory where the recording\n"
            "                             is stored\n\n",
            svdrpport
