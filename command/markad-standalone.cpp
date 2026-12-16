@@ -444,11 +444,13 @@ cMark *cMarkAdStandalone::CheckBorderDoubleEpisodeAtEnd(const cMark *bStop) {
     int borderDelta = (bStop->position - stopA) / decoder->GetVideoFrameRate();
 
     // check if there is a logo stop near assumed stop, maybe double vborder broadcast with short first part of second broadcast
-    cMark *logoStop = marks.GetAround((borderDelta - 1) * decoder->GetVideoFrameRate(), stopA, MT_LOGOSTOP);
-    if (logoStop) {
-        int deltaLogoStop = (logoStop->position - stopA) / decoder->GetVideoFrameRate();
-        dsyslog("cMarkAdStandalone::CheckBorderDoubleEpisodeAtEnd(): double border episode: MT_LOGOSTOP (%d) %ds after assumed stop", logoStop->position, deltaLogoStop);
-        return logoStop;
+    if (!criteria->IsLogoInterruptionChannel()) {  // in this case we habe many logo stop/start in end part
+        cMark *logoStop = marks.GetAround((borderDelta - 1) * decoder->GetVideoFrameRate(), stopA, MT_LOGOSTOP);
+        if (logoStop) {
+            int deltaLogoStop = (logoStop->position - stopA) / decoder->GetVideoFrameRate();
+            dsyslog("cMarkAdStandalone::CheckBorderDoubleEpisodeAtEnd(): double border episode: MT_LOGOSTOP (%d) %ds after assumed stop", logoStop->position, deltaLogoStop);
+            return logoStop;
+        }
     }
     dsyslog("cMarkAdStandalone::CheckBorderDoubleEpisodeAtEnd(): no border double episode");
     return nullptr;
