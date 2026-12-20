@@ -3056,15 +3056,24 @@ cMark *cMarkAdStandalone::Check_VBORDERSTART(const int maxStart) {
     }
 
     // check logo stop after vborder start to prevent to get closing credit from previous recording as start mark
-    cMark *logoStop  = marks.GetNext(vStart->position, MT_LOGOSTOP);
+    cMark *logoStop = marks.GetNext(vStart->position, MT_LOGOSTOP);
     if (logoStop) {
-        int diffStop  = (logoStop->position  - vStart->position) / decoder->GetVideoFrameRate();
+        int diffStop = (logoStop->position  - vStart->position) / decoder->GetVideoFrameRate();
         dsyslog("cMarkAdStandalone::Check_VBORDERSTART(): found logo stop (%d) %ds after vborder start (%d)", logoStop->position, diffStop, vStart->position);
         if (diffStop < 11) {  // undetected info logo stop mark 11s after valid vborder start
             dsyslog("cMarkAdStandalone::Check_VBORDERSTART(): vborder start mark position (%d) includes previous closing credits, use logo stop (%d) instead", vStart->position, logoStop->position);
             marks.Del(vStart->position);
             logoStop = marks.ChangeType(logoStop, MT_START);
             return logoStop;
+        }
+        else if ((diffStop > 60) && criteria->LogoInBorder()) { // there should be no logo stop mark far after valid vborder start
+            const cMark *vBorderStopAfter = marks.GetNext(vStart->position, MT_VBORDERSTOP);  // no second vborder start mark in start part
+            if (!vBorderStopAfter) {
+                dsyslog("cMarkAdStandalone::Check_VBORDERSTART(): sequence MT_VBORDERSTART (%d) -> %ds -> MT_LOGOSTOP (%d) is invalid for channel with logo in border", vStart->position,diffStop,  logoStop->position);
+                marks.DelType(MT_VBORDERCHANGE, 0xF0);
+                criteria->SetMarkTypeState(MT_VBORDERCHANGE, CRITERIA_UNAVAILABLE, macontext.Config->fullDecode);
+                return nullptr;
+            }
         }
     }
     dsyslog("cMarkAdStandalone::Check_VBORDERSTART(): delete logo marks if any");
