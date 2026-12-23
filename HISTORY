@@ -1,6 +1,15 @@
 VDR Plugin 'markad' Revision History
 ----------------------------------
 
+2026-12-24: Version 4.3.4
+- cleanup unused varibles
+  thx to Mike838@www.vdr-portal.de for reporting
+- optimize logo size check
+  thx to gggggg@www.vdr-portal.de for reporting
+- log error for using deprecated parameter --astopoffs
+- update help text for cmd part
+- some minor bug fixes and optimizations, see git
+
 2026-11-30: Version 4.3.3
 - optimize logo size check
   thx to fnu@www.vdr-portal.de
